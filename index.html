@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hug Day 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #1e0033, #000000);
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Rose Petals */
+.petal {
+    position: absolute;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+.container {
+    display: none;
+    padding: 40px 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    color: #ffccd5;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    min-height: 120px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background: #ffccd5;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.lock-screen {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+    text-align: center;
+}
+
+.hug-animation {
+    font-size: 80px;
+    margin-top: 20px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+.hidden-message {
+    opacity: 0;
+    transition: opacity 3s ease;
+    margin-top: 30px;
+    font-style: italic;
+    color: #ffccd5;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+// Falling rose petals
+function createPetal() {
+    const petal = document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * 100 + "vw";
+    petal.style.animationDuration = Math.random() * 5 + 5 + "s";
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 10000);
+}
+setInterval(createPetal, 500);
+</script>
+
+<div class="lock-screen">
+    <h2>Enter Password 🤍</h2>
+    <input type="password" id="password">
+    <br><br>
+    <button onclick="checkPassword()">Unlock</button>
+</div>
+
+<div class="container" id="content">
+    <h1>Happy Hug Day, Ardha 🤍</h1>
+
+    <p id="typeText"></p>
+
+    <button id="hugBtn">Hold to Hug 🤍</button>
+
+    <div id="hugResponse"></div>
+
+    <div id="hiddenMsg" class="hidden-message">
+        If you ever feel alone, open this page again.  
+        I’ll always be here… holding you in the quietest way possible. 🤍
+    </div>
+</div>
+
+<script>
+const message = `Ardha, if I could turn this moment into something you could physically feel, it would be my arms wrapping around you from behind, slowly and gently, as if I’m afraid the world might steal even a second of your warmth. 
+
+When I think of you, it’s not just thoughts — it’s a feeling that spreads through me like soft golden light. You are that quiet comfort after a long day, that peaceful silence where I don’t need to prove anything, just exist… with you.
+
+I wish you could feel how my heart softens when your name crosses my mind. It feels like pulling you close to my chest, resting my chin lightly on your shoulder, breathing you in like you’re home.
+
+If distance exists, let these words erase it for a minute. Close your eyes and feel my heartbeat near yours, steady and calm, like it’s saying, “I’m here.” Because in every quiet moment, I’m holding you in the warmest way I know how — through love that feels like a forever hug. 💓`;
+
+function typeWriter(text, i = 0) {
+    if (i < text.length) {
+        document.getElementById("typeText").innerHTML += text.charAt(i);
+        setTimeout(() => typeWriter(text, i + 1), 25);
+    }
+}
+
+function checkPassword() {
+    var enteredPassword = document.getElementById("password").value;
+    var correctPassword = "Kiki's Ardha";
+
+    if (enteredPassword === correctPassword) {
+        document.querySelector(".lock-screen").style.display = "none";
+        document.getElementById("content").style.display = "block";
+        document.body.style.overflow = "auto";
+        typeWriter(message);
+
+        setTimeout(() => {
+            document.getElementById("hiddenMsg").style.opacity = 1;
+        }, 10000);
+    } else {
+        alert("Wrong password 🤍");
+    }
+}
+
+// Hold to Hug (3 seconds)
+let timer;
+const hugBtn = document.getElementById("hugBtn");
+
+hugBtn.addEventListener("mousedown", () => {
+    timer = setTimeout(() => {
+        document.getElementById("hugResponse").innerHTML =
+        "<div class='hug-animation'>🤗</div><h2>That’s how long I’d hold you… and longer. 🤍</h2>";
+    }, 3000);
+});
+
+hugBtn.addEventListener("mouseup", () => {
+    clearTimeout(timer);
+});
+</script>
+
+</body>
+</html>
